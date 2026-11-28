@@ -21,4 +21,10 @@ public class Doctor {
     public String getSpecialty() {
         return specialty;
     }
+
+    // AI assistance: OpenAI Codex updated the label shown in the JavaFX picker.
+    @Override
+    public String toString() {
+        return name + " — " + specialty;
+    }
 }

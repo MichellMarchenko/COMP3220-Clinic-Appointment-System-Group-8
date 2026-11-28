@@ -52,8 +52,9 @@ public class Patient {
         this.address = address;
     }
 
+    // AI assistance: OpenAI Codex updated the label shown in the JavaFX picker.
     @Override
     public String toString() {
-        return "Patient ID: " + id;
+        return firstName + " " + lastName + " · Patient #" + id;
     }
 }

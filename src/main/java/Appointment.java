@@ -1,17 +1,43 @@
-public class Appointment {
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Locale;
+import java.util.stream.IntStream;
 
-    private Patient patient;
-    private Doctor doctor;
-    private String date;
-    private String time;
+// AI assistance: OpenAI Codex generated the typed fields, slot rules, and cancellation state.
+public final class Appointment {
+    private static final DateTimeFormatter TIME_FORMAT =
+            DateTimeFormatter.ofPattern("h:mm a", Locale.ROOT);
+    private static final LocalTime OPENING_TIME = LocalTime.of(8, 0);
+    private static final List<LocalTime> SLOTS = IntStream.range(0, 16)
+            .mapToObj(index -> OPENING_TIME.plusMinutes(30L * index))
+            .toList();
 
-    public Appointment(Patient patient, Doctor doctor,
-                       String date, String time) {
+    private final int id;
+    private final Patient patient;
+    private final Doctor doctor;
+    private final LocalDate date;
+    private final LocalTime time;
+    private final boolean cancelled;
 
+    public Appointment(int id, Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
+        this(id, patient, doctor, date, time, false);
+    }
+
+    Appointment(int id, Patient patient, Doctor doctor, LocalDate date, LocalTime time, boolean cancelled) {
+        this.id = id;
         this.patient = patient;
         this.doctor = doctor;
         this.date = date;
         this.time = time;
+        this.cancelled = cancelled;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public Patient getPatient() {
@@ -22,31 +48,38 @@ public class Appointment {
         return doctor;
     }
 
-    public String getDate() {
+    public LocalDate getDate() {
         return date;
     }
 
-    public String getTime() {
+    public LocalTime getTime() {
         return time;
     }
 
-    public void setDoctor(Doctor doctor) {
-        this.doctor = doctor;
+    public boolean isCancelled() {
+        return cancelled;
     }
 
-    public void setDate(String date) {
-        this.date = date;
+    public boolean isUpcoming(LocalDateTime now) {
+        return !cancelled && date.atTime(time).isAfter(now);
     }
 
-    public void setTime(String time) {
-        this.time = time;
+    static List<LocalTime> weekdaySlots() {
+        return SLOTS;
     }
-    
+
+    static List<LocalTime> slotsOn(LocalDate date) {
+        DayOfWeek day = date.getDayOfWeek();
+        return day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY ? List.of() : SLOTS;
+    }
+
+    static String formatTime(LocalTime time) {
+        return TIME_FORMAT.format(time);
+    }
+
     @Override
     public String toString() {
-        return "Appointment for Patient ID: " + patient.getId()
-                + " with " + doctor.getName()
-                + " on " + date
-                + " at " + time;
+        return date + " at " + formatTime(time) + " · " + doctor.getName()
+                + " · Patient #" + patient.getId();
     }
 }

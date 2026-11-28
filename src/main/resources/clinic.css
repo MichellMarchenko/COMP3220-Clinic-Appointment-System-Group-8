@@ -1,0 +1,166 @@
+/* AI assistance: OpenAI Codex styled the calendar, record tables, forms, and dialogs. */
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-base: #f8f9f9;
+    -fx-background: #f5f7f7;
+    -fx-background-color: #f5f7f7;
+    -fx-text-fill: #18292e;
+    -fx-accent: #236259;
+    -fx-focus-color: #236259;
+    -fx-faint-focus-color: transparent;
+}
+
+.label { -fx-text-fill: #18292e; }
+.muted { -fx-text-fill: #4d6065; }
+.error-text { -fx-text-fill: #9a3028; }
+
+.app-header {
+    -fx-background-color: #203d43;
+    -fx-padding: 14 24 15;
+    -fx-alignment: center-left;
+}
+
+.app-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.schedule-pane {
+    -fx-padding: 20 22 16 24;
+    -fx-background-color: #f5f7f7;
+}
+
+.booking-scroll, .booking-scroll > .viewport {
+    -fx-background-color: #ffffff;
+}
+
+.booking-scroll {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: #d8e0e0;
+    -fx-border-width: 0 0 0 1;
+}
+
+.booking-pane { -fx-padding: 20 19 16; }
+.section-title { -fx-font-size: 21px; -fx-font-weight: bold; }
+.field-label { -fx-font-weight: bold; }
+.patient-name { -fx-font-weight: bold; }
+.patient-summary {
+    -fx-background-color: #f3f6f5;
+    -fx-border-color: #dce5e3;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-min-height: 52;
+    -fx-padding: 8 10;
+}
+
+.button, .toggle-button, .text-field, .combo-box, .date-picker {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: #becdcd;
+    -fx-border-radius: 4;
+    -fx-min-height: 32;
+    -fx-text-fill: #18292e;
+    -fx-padding: 4 10;
+}
+
+.text-field { -fx-prompt-text-fill: #53666b; }
+.date-picker { -fx-padding: 0; }
+.date-picker > .text-field, .combo-box > .list-cell { -fx-background-color: transparent; }
+.date-picker > .text-field { -fx-border-color: transparent; }
+.date-picker > .arrow-button { -fx-background-color: #eef3f2; }
+
+.button:hover, .toggle-button:hover { -fx-background-color: #edf3f2; }
+.button:focused, .toggle-button:focused, .text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #236259;
+    -fx-border-width: 1.5;
+}
+.button:disabled { -fx-opacity: 0.69; }
+
+.primary, .view-tab:selected, .time-slot:selected {
+    -fx-background-color: #236259;
+    -fx-border-color: #236259;
+    -fx-text-fill: white;
+}
+.primary:hover, .view-tab:selected:hover, .time-slot:selected:hover { -fx-background-color: #194b44; }
+.primary:focused, .view-tab:selected:focused, .time-slot:selected:focused { -fx-border-color: #103933; }
+
+.view-tab {
+    -fx-padding: 5 12;
+    -fx-min-height: 30;
+}
+
+.time-slot {
+    -fx-padding: 4 2;
+    -fx-font-size: 12px;
+    -fx-min-height: 30;
+}
+.time-slot:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #f3f5f5;
+    -fx-text-fill: #67777a;
+    -fx-border-color: #e3e9e9;
+}
+
+.quiet-danger { -fx-text-fill: #8f342b; }
+.danger {
+    -fx-background-color: #93382f;
+    -fx-border-color: #93382f;
+    -fx-text-fill: white;
+}
+.danger:hover { -fx-background-color: #772b23; }
+
+.table-view {
+    -fx-background-insets: 0;
+    -fx-background-color: white;
+    -fx-border-color: #cdd8d9;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+}
+.table-view:focused { -fx-border-color: #7a9a97; }
+
+.table-view .column-header-background, .table-view .column-header, .table-view .filler {
+    -fx-background-color: #e9efef;
+}
+
+.table-view .column-header {
+    -fx-size: 34;
+    -fx-border-color: transparent transparent #d3dfdf transparent;
+}
+
+.table-view .column-header .label {
+    -fx-alignment: center-left;
+    -fx-padding: 0 9;
+    -fx-text-fill: #32494e;
+    -fx-font-weight: bold;
+}
+.table-view .table-row-cell { -fx-background-insets: 0; }
+.table-view .table-row-cell:filled:even { -fx-background-color: #ffffff; }
+.table-view .table-row-cell:filled:odd { -fx-background-color: #f8fafa; }
+.table-view .table-row-cell:empty { -fx-background-color: white; }
+.table-view .table-row-cell:filled:hover { -fx-background-color: #eef5f3; }
+.table-view .table-row-cell:filled:selected { -fx-background-color: #d7eae5; }
+.table-view .table-cell {
+    -fx-text-fill: #18292e;
+    -fx-padding: 0 9;
+    -fx-alignment: center-left;
+}
+.table-view .placeholder .label { -fx-text-fill: #53666b; }
+
+.status-bar {
+    -fx-alignment: center-left;
+    -fx-background-color: #e9eeee;
+    -fx-border-color: #d3dede;
+    -fx-border-width: 1 0 0;
+    -fx-padding: 5 24;
+    -fx-min-height: 34;
+}
+.dialog-pane-local {
+    -fx-padding: 18;
+    -fx-background-color: #ffffff;
+}
