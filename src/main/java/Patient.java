@@ -1,11 +1,14 @@
+// A Paitent's profile 
+//ID is assigned by the database when the paitent is added
 public class Patient {
 
-    private int id;
+    private int id;                 // Automatic Database ID
     private String firstName;
     private String lastName;
-    private String phone;
+    private String phone;           // 10-digit phone number, checked by database
     private String address;
 
+    // Patient object with the given details
     public Patient(int id, String firstName, String lastName,
                    String phone, String address) {
 
@@ -16,6 +19,7 @@ public class Patient {
         this.address = address;
     }
 
+    // Getters
     public int getId() {
         return id;
     }
@@ -36,6 +40,7 @@ public class Patient {
         return address;
     }
 
+    // Setters
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
