@@ -9,3 +9,18 @@ bin/
 
 # Compiled Java files
 *.class
+
+# Local database created when the app runs
+clinic.db
+
+# Leftover Gradle/NetBeans files (the project builds with Maven)
+.gradle/
+build/
+settings.gradle
+nbproject/
+nbactions.xml
+
+# Editors / OS
+.vscode/
+*.log
+.DS_Store
