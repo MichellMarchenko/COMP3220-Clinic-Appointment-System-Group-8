@@ -11,7 +11,8 @@
 | `Michell Marchenko` | `@MichellMarchenko`|
 | `Darin Ty` | `@tydarin`|
 | `Gregory Eloi` | `@HalfasleepDev`|
-| `Paul Tenzer` | ``|
+| `Paul Tenzer` | `@newjammy`|
+| `Anil sai teja puvvati` | `@Anilsaiteja`|
 ## Overview
  
 The Clinic Appointment System is a Java desktop application, built with JavaFX, that a clinic's front-desk staff use to manage patients and book appointments with the clinic's doctors.
